@@ -1,0 +1,74 @@
+{
+  "launchyard_version": "0.1.0",
+  "pack": "default",
+  "pack_version": "0.1.0",
+  "spec": {
+    "title": "Zephyr Sorter",
+    "slug": "zephyr-sorter",
+    "genre": "utility",
+    "seed": 562003678,
+    "os_target": "windows",
+    "edition": "rust-web",
+    "language": "rust",
+    "components": {
+      "core": {
+        "slot": "core",
+        "id": "log_scanner",
+        "name": "Log Scanner",
+        "desc": "Parse files for ERROR and WARN lines"
+      },
+      "pipeline": {
+        "slot": "pipeline",
+        "id": "watch_poll",
+        "name": "Snapshot Poller",
+        "desc": "Compare directory state between ticks"
+      },
+      "style": {
+        "slot": "style",
+        "id": "soft",
+        "name": "Soft Cards",
+        "desc": "Rounded cards with generous spacing",
+        "extra": {
+          "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "pad": "16px",
+          "radius": "14px",
+          "weight": "600"
+        }
+      },
+      "theme": {
+        "slot": "theme",
+        "id": "terminal_mono",
+        "name": "Terminal Mono",
+        "desc": "Lime on charcoal",
+        "extra": {
+          "accent": "#A3E635",
+          "bg": "#111827",
+          "danger": "#F87171",
+          "text": "#E5E7EB"
+        }
+      }
+    },
+    "params": {
+      "hue_shift": -9,
+      "name_max": 51,
+      "notes_limit": 14,
+      "poll_ticks": 2,
+      "tone_shift": 3
+    },
+    "description": "Zephyr Sorter is a small tool built in Rust for one job: Log Scanner. Results go through Snapshot Poller, and nothing on disk changes until you tick the box or pass --apply. It opens in a browser window, also works from the terminal, has no dependencies and is covered by tests."
+  },
+  "fingerprint": "6ed79e1cca736319baab5635212a06dacea338033638a5154a116f83cae99c4e",
+  "files": [
+    "Cargo.toml",
+    "src/lib.rs",
+    "src/main.rs",
+    "tests/cli.rs",
+    "README.md",
+    "src/gui.rs",
+    "src/app.rs",
+    "assets/index.html",
+    "tests/gui.rs",
+    ".github/workflows/ci.yml"
+  ],
+  "throwaway": false
+}

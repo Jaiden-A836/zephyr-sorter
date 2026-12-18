@@ -1,0 +1,28 @@
+[package]
+name = "zephyr-sorter"
+version = "0.1.0"
+edition = "2021"
+description = "Zephyr Sorter is a small tool built in Rust for one job: Log Scanner. Results go through Snapshot Poller, and nothing on disk changes until you tick the box or pass --apply. It opens in a browser window, also works from the terminal, has no dependencies and is covered by tests."
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "zephyr_sorter"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zephyr-sorter"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
